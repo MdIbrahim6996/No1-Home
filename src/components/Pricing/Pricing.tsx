@@ -2,7 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { Check } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import {
     GiMoebiusTriangle,
     GiCheckeredDiamond,
@@ -18,36 +18,34 @@ import { TbReportAnalytics } from "react-icons/tb";
 
 const plans = [
     {
-        title: "Essential",
+        title: "Standard",
         price: {
             monthly: "£19",
             yearly: "£199",
         },
-        subtitle: "Perfect for small homes",
+        subtitle: "Newer Systems.",
         features: [
-            "Annual Panel Cleaning",
-            "Virtual System Inspection",
-            "Inverter Performance Check.",
-            "Output Report (Basic)",
+            "1× visit/yr (clean + visual).",
+            "Light electrical checks.",
+            "Monthly desk review.",
+            "Standard support",
         ],
         button: "Get Started",
         highlight: false,
     },
     {
-        title: "Standard",
+        title: "Plus",
         price: {
             monthly: "£33",
             yearly: "£349",
         },
         subtitle: "Best for growing families",
         features: [
-            "Everything Included In Essential.",
-            "Full Electrical Safety Test.",
-            "Detailed Inverter Diagnostics.",
-            "Thermal Imaging Scan.",
-            "System Performance Guarantee.",
-            "Priority Call Out Response.",
-            "Full Photo Report.",
+            "4× visits/yr (clean + inspection).",
+            "Full electrical safety test (annual).",
+            "24/7 monitoring + weekly summaries.",
+            "Priority call-outs.",
+            "Full photo report.",
         ],
         button: "Get Started",
         highlight: true,
@@ -60,20 +58,18 @@ const plans = [
         },
         subtitle: "For large homes or businesses",
         features: [
-            "Everything Included In Essential & Standard.",
-            "Unlimited Call Outs Included.",
-            "Parts & Labour Warranty Report(Upto $X/yr).",
-            "Annual Performance Optimization.",
-            "Remote Monitoring Setup.",
-            "Battery & Storage Health Check.",
-            "Extended System Lifetime Guarantee.",
+            "Quarterly + on-demand visits (incl. post-storm).",
+            "Full electrical testing each visit.",
+            "24/7 monitoring + real-time alerts.",
+            "24/7 emergency assistance included.",
+            "Best pricing on add-ons.",
         ],
         button: "Get Started",
         highlight: false,
     },
 ];
 const Pricing = () => {
-    const [isMonthly, setIsMonthly] = useState(true);
+    // const [isMonthly, setIsMonthly] = useState(true);
     const textRef = useRef(null);
     const subtextRef = useRef(null);
 
@@ -99,7 +95,7 @@ const Pricing = () => {
                     trigger: ".pricing",
                     start: "top 70%",
                 },
-            }
+            },
         );
         gsap.fromTo(
             subtext.lines,
@@ -115,88 +111,85 @@ const Pricing = () => {
                     trigger: ".pricing",
                     start: "top center",
                 },
-            }
+            },
         );
     });
     return (
-        <section
-            id="pricing"
-            className="pricing max-w-7x mx-auto px-2 md:px-2 py-17 my-20"
-        >
-            <div className="h-[160vh] overflow-hidden relative rounded-md">
+        <section id="pricing" className="pricing py my-2 px-2 md:px-2">
+            <div className="relative h-[160vh] overflow-hidden rounded-md">
                 <img
                     src="/hero-new.jpg"
                     alt=""
                     className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/60"></div>
-                <div className=" absolute inset-0 p-5 py-10 h-full w-full ">
-                    <p className="capitalize text-5xl font-semibold text-brand-lime font-raleway text-center">
-                        solar maintenance service plans
+                <div className="absolute inset-0 h-full w-full p-5 py-10">
+                    <p className="text-brand-lime font-raleway text-center text-5xl font-semibold capitalize">
+                        solar maintenance plans
                     </p>
-                    <div className="grid grid-cols-5 gap-2 mt-3 w-3xl mx-auto">
-                        <div className="bg-brand-light-bg/10 backdrop-blur-sm p-3 rounded-md">
+                    <div className="mx-auto mt-3 grid w-3xl grid-cols-5 gap-2">
+                        <div className="bg-brand-light-bg/10 rounded-md p-3 backdrop-blur-sm">
                             <div className="">
                                 <MdOutlineCleaningServices
                                     size={40}
-                                    className="font-extralight text-brand-lime/90"
+                                    className="text-brand-lime/90 font-extralight"
                                 />
                             </div>
-                            <p className="text-cente text-xl font-medium leading-6 font-raleway mt-3 text-brand-light-bg">
+                            <p className="text-cente font-raleway text-brand-light-bg mt-3 text-xl leading-6 font-medium">
                                 Panel Cleaning
                             </p>
                         </div>
-                        <div className="bg-brand-light-bg/10 backdrop-blur-sm p-3 rounded-md">
-                            <div className="w-fit mx-aut ">
+                        <div className="bg-brand-light-bg/10 rounded-md p-3 backdrop-blur-sm">
+                            <div className="mx-aut w-fit">
                                 <GrHostMaintenance
                                     size={40}
-                                    className="font-extralight text-brand-lime/90"
+                                    className="text-brand-lime/90 font-extralight"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
                                 />
                             </div>
-                            <p className="text-cente text-xl font-medium leading-6 font-raleway mt-3 text-brand-light-bg">
+                            <p className="text-cente font-raleway text-brand-light-bg mt-3 text-xl leading-6 font-medium">
                                 Routine Maintenace
                             </p>
                         </div>
-                        <div className="bg-brand-light-bg/10 backdrop-blur-sm p-3 rounded-md">
-                            <div className="w-fit mx-aut ">
+                        <div className="bg-brand-light-bg/10 rounded-md p-3 backdrop-blur-sm">
+                            <div className="mx-aut w-fit">
                                 <TbReportAnalytics
                                     size={45}
-                                    className="font-extralight text-brand-lime/90"
+                                    className="text-brand-lime/90 font-extralight"
                                 />
                             </div>
-                            <p className="text-cente text-xl font-medium leading-6 font-raleway mt-3 text-brand-light-bg">
+                            <p className="text-cente font-raleway text-brand-light-bg mt-3 text-xl leading-6 font-medium">
                                 Performance Reports
                             </p>
                         </div>
-                        <div className="bg-brand-light-bg/10 backdrop-blur-sm p-3 rounded-md">
-                            <div className="w-fit mx-aut ">
+                        <div className="bg-brand-light-bg/10 rounded-md p-3 backdrop-blur-sm">
+                            <div className="mx-aut w-fit">
                                 <GiUpgrade
                                     size={40}
-                                    className="font-extralight text-brand-lime/90"
+                                    className="text-brand-lime/90 font-extralight"
                                 />
                             </div>
-                            <p className="text-cente text-xl font-medium leading-6 font-raleway mt-3 text-brand-light-bg">
+                            <p className="text-cente font-raleway text-brand-light-bg mt-3 text-xl leading-6 font-medium">
                                 Upgrade Systems
                             </p>
                         </div>
-                        <div className="bg-brand-light-bg/10 backdrop-blur-sm p-3 rounded-md">
-                            <div className="w-fit mx-aut ">
+                        <div className="bg-brand-light-bg/10 rounded-md p-3 backdrop-blur-sm">
+                            <div className="mx-aut w-fit">
                                 <GiAutoRepair
                                     size={40}
-                                    className="font-extralight text-brand-lime/90"
+                                    className="text-brand-lime/90 font-extralight"
                                 />
                             </div>
-                            <p className="text-cente text-xl font-medium leading-6 font-raleway mt-3 text-brand-light-bg">
+                            <p className="text-cente font-raleway text-brand-light-bg mt-3 text-xl leading-6 font-medium">
                                 System Repair
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="absolute top-50 mx-10">
-                    <div className="flex text-brand-light-bg items-center gap-3 w-fit mx-auto my-10 mt-12 md:text-3xl text-xl font-mon">
+                <div className="absolute top-80 w-full px-20">
+                    {/* <div className="text-brand-light-bg font-mon mx-auto my-10 mt-12 flex w-fit items-center gap-3 text-xl md:text-3xl">
                         <span>Yearly</span>
 
                         <button
@@ -215,39 +208,34 @@ const Pricing = () => {
                                 }`}
                             />
                         </button>
-
-                        {/* <span className="w-20">{isMonthly ? "Monthly" : "Yearly"}</span> */}
                         <span>Monthly</span>
-                    </div>
+                    </div> */}
 
                     {/* Pricing Grid */}
-                    <div className="grid md:grid-cols-3 gap-3">
+                    <div className="grid gap-3 md:grid-cols-3">
                         {plans.map((plan, index) => (
                             <div
                                 key={index}
-                                className={`relative rounded-xl shadow-lg overflow-hidden p-8 transition-transform duration-300 hover:-translate-y-2 ${
+                                className={`relative overflow-hidden rounded-xl p-8 shadow-lg transition-transform duration-300 hover:-translate-y-2 ${
                                     plan.highlight
-                                        ? "bg-emerald-900 text-brand-light-bg"
+                                        ? "text-brand-light-bg bg-emerald-900"
                                         : "bg-brand-light-bg text-brand-navy border border-slate-300"
                                 }`}
                             >
                                 {plan.highlight && (
-                                    <p
-                                        className="btn overflow-hidden absolute top-3 right-3 font-spaceGrotesk font-medium
-                         bg-brand-lime text-brand-midnight px-4 py-0.5 text-sm rounded-full"
-                                    >
+                                    <p className="btn font-spaceGrotesk bg-brand-lime text-brand-midnight absolute top-3 right-3 overflow-hidden rounded-full px-4 py-0.5 text-sm font-medium">
                                         Most Popular
                                     </p>
                                 )}
                                 {/* Header */}
                                 <div>
-                                    {plan.title === "Essential" && (
+                                    {plan.title === "Standard" && (
                                         <IoMdCube
                                             size={70}
-                                            className="rotate-0 mb-1"
+                                            className="mb-1 rotate-0"
                                         />
                                     )}
-                                    {plan.title === "Standard" && (
+                                    {plan.title === "Plus" && (
                                         <GiMoebiusTriangle
                                             size={70}
                                             className="rotate-15"
@@ -260,23 +248,23 @@ const Pricing = () => {
                                         />
                                     )}
                                 </div>
-                                <h3 className="font-spaceGrotesk text-2xl font-semibold mb-2 uppercase">
+                                <h3 className="font-spaceGrotesk mb-2 text-2xl font-semibold uppercase">
                                     {plan.title}
                                 </h3>
-                                <p className="font-inter text-sm mb-6 opacity-80">
+                                <p className="font-inter mb-6 text-sm opacity-80">
                                     {plan.subtitle}
                                 </p>
-                                <h2 className="font-inter text-3xl md:text-4xl font-bold mb-6">
+                                {/* <h2 className="font-inter mb-6 text-3xl font-bold md:text-4xl">
                                     {isMonthly
                                         ? plan.price.monthly
                                         : plan.price.yearly}
-                                </h2>
+                                </h2> */}
 
                                 {/* Button */}
 
                                 <button
                                     onClick={() => openGmail()}
-                                    className={`btn relative overflow-hidden w-full py-3 cursor-pointer rounded-md font-spaceGrotesk font-semibold mb-8 transition-all ${
+                                    className={`btn font-spaceGrotesk relative mb-8 w-full cursor-pointer overflow-hidden rounded-md py-3 font-semibold transition-all ${
                                         plan.highlight
                                             ? "bg-brand-light-lime text-brand-deep-navy hover:bg-brand-lime"
                                             : "bg-brand-navy text-brand-light-bg hover:bg-[--color-brand-highlight]"
@@ -286,7 +274,7 @@ const Pricing = () => {
                                 </button>
 
                                 {/* Features */}
-                                <ul className="space-y-3 text-sm text-left w-full">
+                                <ul className="w-full space-y-3 text-left text-sm">
                                     {plan.features.map((feature, i) => (
                                         <li
                                             key={i}

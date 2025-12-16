@@ -32,18 +32,18 @@ const AboutSection = () => {
                     trigger: ".about",
                     start: "top 80%",
                 },
-            }
+            },
         );
     });
     return (
         <section
             id="about"
-            className="about md:px-[5%] px-2 md:py-40 py-20 flex flex-col md:flex-row gap-20 items-center"
+            className="about flex flex-col items-center gap-20 px-2 py-10 md:flex-row md:px-[5%]"
         >
             {/* LEFT CONTENT */}
             <div className="md:w-[50%]">
-                <button className="bg-brand-lime text-brand-deep-navy font-medium font-spaceGrotesk text-sm px-5 py-2 rounded-md">
-                    About us
+                <button className="bg-brand-lime text-brand-deep-navy font-spaceGrotesk rounded-md px-5 py-2 text-sm font-medium">
+                    Why us ?
                 </button>
 
                 {/* <h2
@@ -86,57 +86,55 @@ const AboutSection = () => {
                 </h2> */}
                 <h2
                     // ref={textRef}
-                    className="font-raleway tracking-tigh text-4xl text-brand-midnight leading-10 mt-6 md:mb-18 mb-20"
+                    className="font-raleway tracking-tigh text-brand-midnight mt-6 mb-20 text-4xl leading-10 md:mb-18"
                 >
                     {/* {about?.title} */}
-                    <p className="font-medium mb-10">
-                        {about?.title}
-                    </p>
-                    <p className="text-lg leading-5 mb-3 text-justify">
+                    <p className="mb-10 font-medium">{about?.title}</p>
+                    <p className="mb-3 text-justify text-lg leading-5">
                         {about?.para_1}
                     </p>
-                    <p className="text-lg leading-5 text-justify">
+                    <p className="text-justify text-lg leading-5">
                         {about?.para_2}
                     </p>
                 </h2>
 
                 <div
                     onClick={() => scrollToSection("contact")}
-                    className="flex items-center h-full text-brand-deep-navy"
+                    className="text-brand-deep-navy flex h-full items-center"
                 >
-                    <button className="gap-2 cursor-pointer bg-brand-lime font-medium font-spaceGrotesk px-5 py-2 rounded-md hover:bg-[--color-brand-midnight] transition-colors">
-                        Get A Free Quote
+                    <button className="bg-brand-lime font-spaceGrotesk cursor-pointer gap-2 rounded-md px-5 py-2 font-medium transition-colors hover:bg-[--color-brand-midnight]">
+                        Book Solar MOT
                     </button>
-                    <button className="bg-brand-lime cursor-pointer h-full px-5 py-2 rounded-md">
+                    <button className="bg-brand-lime h-full cursor-pointer rounded-md px-5 py-2">
                         <ArrowUpRight size={23} />
                     </button>
                 </div>
             </div>
 
             {/* RIGHT IMAGE GRID */}
-            <div className="md:w-[55%] md:h-140 h-full grid grid-cols-2 gap-2">
-                <div className="col-span-2 md:col-span-1 md:h-full h-140 row-span-2 rounded-xl overflow-hidden">
+            <div className="grid h-full grid-cols-2 gap-2 md:h-140 md:w-[55%]">
+                <div className="col-span-2 row-span-2 h-140 overflow-hidden rounded-xl md:col-span-1 md:h-full">
                     <img
                         // src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?fm=jpg&q=80&w=800"
                         src="hero-prod.png"
                         alt="Solar panels on home roof"
-                        className="w-full h-full object-cover"
+                        className="h-full w-full object-cover"
                     />
                 </div>
-                <div className="rounded-xl overflow-hidden h-70 md:h-full">
+                <div className="h-70 overflow-hidden rounded-xl md:h-full">
                     <img
                         src="/about1.jpeg"
                         // src="https://plus.unsplash.com/premium_photo-1682148196781-8bbcdfd7f537?fm=jpg&q=80&w=800"
                         alt="Solar technician installing panels"
-                        className="w-full h-full object-cover"
+                        className="h-full w-full object-cover"
                     />
                 </div>
-                <div className="rounded-xl overflow-hidden h-70 md:h-full">
+                <div className="h-70 overflow-hidden rounded-xl md:h-full">
                     <img
                         src="/about2.jpeg"
                         // src="https://images.unsplash.com/photo-1691421740425-48ff22b6d442?fm=jpg&q=80&w=800"
                         alt="Modern solar setup on building"
-                        className="w-full h-full object-cover scale-111"
+                        className="h-full w-full scale-111 object-cover"
                     />
                 </div>
             </div>

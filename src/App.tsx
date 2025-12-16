@@ -1,12 +1,22 @@
 // import HeroCarousel from "./components/Carousel";
-import Footer from "./components/Footer/Footer";
+import { useEffect } from "react";
+// import Footer from "./components/Footer/Footer";
 // import BeforeAfterSlider from "./components/ImageSlider";
 // import Navbar from "./components/MobileNav";
 import Navbar from "./components/Navbar/Navbar";
 // import HeroCarousel from "./components/NewCarousel";
 import Home from "./pages/Home/Home";
+import Clarity from "@microsoft/clarity";
+import NewFooter from "./components/NewFooter/NewFooter";
+const projectId = "uix0872qy1";
 
+// G-LJBT3R5ZWC GA4 measruement id
 const App = () => {
+    useEffect(() => {
+        Clarity.init(projectId);
+        // @ts-ignore
+        window.dataLayer.push({ event: "test_event" });
+    }, []);
     return (
         <>
             {/* <BeforeAfterSlider
@@ -25,7 +35,8 @@ const App = () => {
             {/* <HeroCarousel /> */}
             <Navbar />
             <Home />
-            <Footer />
+            <NewFooter />
+            {/* <Footer /> */}
         </>
     );
 };

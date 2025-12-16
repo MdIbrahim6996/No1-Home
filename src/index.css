@@ -52,6 +52,26 @@ input[type="number"]::-webkit-outer-spin-button {
     stroke-width: 1; /* make it thinner */
 }
 
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(87%) sepia(14%) saturate(512%) hue-rotate(33deg)
+        brightness(96%) contrast(90%);
+}
+
+.slider {
+    -webkit-appearance: none;
+    height: 8px;
+    background: linear-gradient(90deg, #3b82f6, #a855f7);
+    border-radius: 12px;
+}
+
+.slider::-webkit-slider-thumb {
+    height: 20px;
+    width: 20px;
+    background: #fff;
+    border: 3px solid red;
+    border-radius: 50%;
+}
+
 @theme {
     --font-montserrat: "Montserrat", sans-serif;
     --font-spaceGrotesk: "Space Grotesk", sans-serif;
@@ -74,6 +94,33 @@ input[type="number"]::-webkit-outer-spin-button {
     --color-brand-charcoal: #0e1a28;
     --color-brand-muted-slate: #4f5e6c;
     --color-brand-dark-olive: #5c7120;
+}
+
+@layer components {
+    .custom-slider {
+        @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-300;
+    }
+
+    /* Remove default browser thumb */
+    .custom-slider::-webkit-slider-thumb {
+        /* -webkit-appearance: none; */
+        appearance: none;
+        height: 40px;
+        width: 40px;
+        background-color: #072240; /* your color */
+        border-radius: 5px; /* fully round */
+        cursor: pointer;
+    }
+
+    /* Firefox */
+    .custom-slider::-moz-range-thumb {
+        height: 20px;
+        width: 20px;
+        background-color: #3b82f6;
+        border-radius: 9999px;
+        border: 3px solid white;
+        cursor: pointer;
+    }
 }
 
 .btn:before {

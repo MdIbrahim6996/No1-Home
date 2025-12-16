@@ -1,19 +1,22 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
+import useCity from "../../hooks/useCity";
 
 const Contact = () => {
-    const [selected, setSelected] = useState("");
+    const [previouslyInstalled, setPreviouslyInstalled] = useState(false);
+    // const [selected, setSelected] = useState("");
+    const city = useCity() ?? "Kolkata";
 
     return (
         <section
             id="contact"
-            className="max-w-7xl mx-auto md:px-12 py-24 grid md:grid-cols-2 gap-12 items-start"
+            className="relative mx-auto grid max-w-7xl items-start gap-12 py-24 md:grid-cols-2 md:px-12"
         >
             {/* LEFT — Contact Info */}
-            <div className="md:space-y-8 space-y-4 text-brand-deep-navy mt-2 px-4">
+            <div className="text-brand-deep-navy sticky top-20 mt-2 mb-5 space-y-4 px-4 md:space-y-8">
                 {/* Chat */}
                 <div className="flex items-start gap-4">
-                    <MapPin className="w-6 h-6 mt-1" />
+                    <MapPin className="mt-1 h-6 w-6" />
                     <div>
                         <h4 className="font-raleway text-lg font-semibold">
                             Chat With Us
@@ -23,7 +26,7 @@ const Contact = () => {
                         </p>
                         <a
                             href="mailto:example@email.com"
-                            className="font-inter font-medium block mt-1"
+                            className="font-inter mt-1 block font-medium"
                         >
                             example@email.com
                         </a>
@@ -31,16 +34,16 @@ const Contact = () => {
                 </div>
 
                 {/* Visit */}
-                <div className="flex items-start gap-4 text-brand-deep-navy">
-                    <Mail className=" w-6 h-6 mt-1" />
+                <div className="text-brand-deep-navy flex items-start gap-4">
+                    <Mail className="mt-1 h-6 w-6" />
                     <div>
                         <h4 className="font-raleway text-lg font-semibold">
                             Visit Us
                         </h4>
-                        <p className="font-inter text-[--color-brand-slate] text-sm">
+                        <p className="font-inter text-sm text-[--color-brand-slate]">
                             Come say hello at our office HQ
                         </p>
-                        <p className="font-inter font-medium mt-1">
+                        <p className="font-inter mt-1 font-medium">
                             123, Example Street
                         </p>
                     </div>
@@ -48,17 +51,17 @@ const Contact = () => {
 
                 {/* Call */}
                 <div className="flex items-start gap-4">
-                    <Phone className="text-[--color-brand-navy] w-6 h-6 mt-1" />
+                    <Phone className="mt-1 h-6 w-6 text-[--color-brand-navy]" />
                     <div>
-                        <h4 className="font-raleway text-lg text-[--color-brand-navy] font-semibold">
+                        <h4 className="font-raleway text-lg font-semibold text-[--color-brand-navy]">
                             Call Us
                         </h4>
-                        <p className="font-inter text-[--color-brand-slate] text-sm">
+                        <p className="font-inter text-sm text-[--color-brand-slate]">
                             Mon - Fri 8:00 AM to 9:00 PM
                         </p>
                         <a
                             href="tel:1234567890"
-                            className="font-inter text-[--color-brand-navy] font-medium mt-1 block"
+                            className="font-inter mt-1 block font-medium text-[--color-brand-navy]"
                         >
                             1234567890
                         </a>
@@ -67,38 +70,26 @@ const Contact = () => {
             </div>
 
             {/* RIGHT — Form */}
-            <div className="bg-emerald-900 md:p-8 p-4 py-20 md:rounded-xl shadow-sm text-brand-light-lime">
-                <h3 className="font-raleway text-2xl md:text-3xl font-semibold mb-2">
-                    Got Ideas? We’ve got the skills. Let’s team up.
+            <div className="text-brand-light-lime bg-emerald-900 p-4 py-20 shadow-sm md:rounded-xl md:p-8">
+                <h3 className="font-raleway mb-2 text-2xl font-semibold md:text-3xl">
+                    Book Your Solar MOT in {city}.
                 </h3>
                 <p className="font-inter mb-8 text-sm md:text-base">
-                    Tell us more about yourself and what you have in mind.
+                    Clean + 25-point health check, report & certificate, then
+                    choose a monthly plan.
                 </p>
 
                 <form className="space-y-6" autoComplete="off">
-                    <div className="flex items-center gap-4">
-                        <div className="flex-1">
-                            <label htmlFor="first name" className="text-sm">
-                                First Name <sup>*</sup>
-                            </label>
-                            <input
-                                type="text"
-                                id="first name"
-                                required={true}
-                                className="w-full bg-transparent border-b border-brand-light-lime pt-2 focus:outline-none font-inter text-sm md:text-base"
-                            />
-                        </div>
-                        <div className="flex-1">
-                            <label htmlFor="last name" className="text-sm">
-                                Last Name <sup>*</sup>
-                            </label>
-                            <input
-                                type="text"
-                                id="last name"
-                                required={true}
-                                className="w-full bg-transparent border-b border-brand-light-lime pt-2 focus:outline-none font-inter text-sm md:text-base"
-                            />
-                        </div>
+                    <div>
+                        <label htmlFor="name" className="text-sm">
+                            Full Name <sup>*</sup>
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            required={true}
+                            className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                        />
                     </div>
                     <div className="flex items-center gap-4">
                         <div className="flex-1">
@@ -111,7 +102,7 @@ const Contact = () => {
                                 minLength={10}
                                 id="phone number"
                                 required={true}
-                                className="w-full bg-transparent border-b border-brand-light-lime pt-2 focus:outline-none font-inter text-sm md:text-base"
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
                             />
                         </div>
                         <div className="flex-1">
@@ -123,21 +114,108 @@ const Contact = () => {
                                 id="post"
                                 maxLength={8}
                                 required={true}
-                                className="w-full bg-transparent border-b border-brand-light-lime pt-2 focus:outline-none font-inter text-sm md:text-base"
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
                             />
                         </div>
                     </div>
+                    <div className="flex items-center gap-4">
+                        <div className="flex-1">
+                            <label htmlFor="email" className="text-sm">
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                            />
+                        </div>
+                        <div className="flex-1">
+                            <label htmlFor="date" className="text-sm">
+                                Preferred Date
+                            </label>
+                            <input
+                                type="date"
+                                id="date"
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="space-y-3">
+                        <p>Was your system installed by a different company?</p>
+                        <div className="text-brand-light-bg flex w-fit items-center gap-3">
+                            <span>No</span>
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setPreviouslyInstalled(!previouslyInstalled)
+                                }
+                                className={`relative inline-flex h-4 w-10 items-center rounded-full transition-colors duration-300 ${
+                                    previouslyInstalled
+                                        ? "bg-brand-light-lime/70"
+                                        : "bg-brand-light-lime"
+                                }`}
+                            >
+                                <span
+                                    className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-300 ${
+                                        previouslyInstalled
+                                            ? "translate-x-5"
+                                            : "translate-x-0"
+                                    }`}
+                                />
+                            </button>
+                            <span>Yes</span>
+                        </div>
+                    </div>
+
+                    {previouslyInstalled === true ? (
+                        <div className="flex gap-4">
+                            <div className="flex-1">
+                                <label
+                                    htmlFor="installerName"
+                                    className="text-sm"
+                                >
+                                    Installer Name
+                                </label>
+                                <input
+                                    type="text"
+                                    id="installerName"
+                                    className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                                />
+                            </div>
+                            <div className="flex-1">
+                                <label
+                                    htmlFor="installDate"
+                                    className="text-sm"
+                                >
+                                    Install Date
+                                </label>
+                                <input
+                                    type="number"
+                                    min="1900"
+                                    max="2099"
+                                    step="1"
+                                    placeholder="Enter year"
+                                    id="installDate"
+                                    className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                                />
+                            </div>
+                        </div>
+                    ) : (
+                        <></>
+                    )}
                     <div>
-                        <label htmlFor="email" className="text-sm">
-                            Email
+                        <label htmlFor="notes" className="text-sm">
+                            Notes
                         </label>
-                        <input
-                            type="email"
-                            id="email"
-                            className="w-full bg-transparent border-b border-brand-light-lime pt-2 focus:outline-none font-inter text-sm md:text-base"
+                        <textarea
+                            rows={7}
+                            id="notes"
+                            className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
                         />
                     </div>
-                    <div className="flex items-center gap-5">
+                    {/* <div className="flex items-center gap-5">
                         <label className="flex items-center gap-2">
                             <input
                                 type="radio"
@@ -172,22 +250,30 @@ const Contact = () => {
                             />
                             Something Else
                         </label>
-                    </div>
-                    {selected === "else" && (
+                    </div> */}
+                    {/* {selected === "else" && (
                         <div>
                             <textarea
                                 placeholder="Tell us about the project."
                                 rows={5}
-                                className=" h-40 md:h-auto w-full bg-transparent border-b  py-2 focus:outline-none font-inter text-sm md:text-base"
+                                className="font-inter h-40 w-full border-b bg-transparent py-2 text-sm focus:outline-none md:h-auto md:text-base"
                             ></textarea>
                         </div>
-                    )}
-                    <button
-                        type="submit"
-                        className="w-full bg-brand-light-lime hover:bg-brand-highlight text-brand-navy font-semibold py-3 rounded-md transition-colors font-inter"
-                    >
-                        Send Message
-                    </button>
+                    )} */}
+                    <div className="space-y-2">
+                        <button
+                            type="submit"
+                            className="bg-brand-light-lime hover:bg-brand-highlight text-brand-navy font-inter w-full rounded-md py-3 font-semibold transition-colors"
+                        >
+                            Book Solar MOT
+                        </button>
+                        <button
+                            type="submit"
+                            className="border-brand-light-lime text-brand-light-lime hover:bg-brand-highlight font-inter w-full rounded-md border py-3 font-semibold transition-colors"
+                        >
+                            Get Plan Quote
+                        </button>
+                    </div>
                 </form>
             </div>
         </section>

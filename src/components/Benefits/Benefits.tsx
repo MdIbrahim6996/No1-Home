@@ -4,7 +4,7 @@ import { PiPlant } from "react-icons/pi";
 
 import type { IconType } from "react-icons";
 import { useGSAP } from "@gsap/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import BeforeAfterSlider from "../ImageSlider";
@@ -24,18 +24,17 @@ const BenefitCard = ({
     return (
         <div
             key={index}
-            className="rounded-lg overflow-hidden flex flex-col justify-between h-[280px] md:h-[250px] group
-             bg-brand-light-lime/90"
+            className="group bg-brand-light-lime/90 flex h-[280px] flex-col justify-between overflow-hidden rounded-lg md:h-[250px]"
         >
             {/* Content */}
-            <div className="p-3 bg-emerald-900 rounded-md w-fit m-3">
+            <div className="m-3 w-fit rounded-md bg-emerald-900 p-3">
                 <Icon size={30} className="text-brand-light-lime" />
             </div>
-            <div className="p-3 text-brand-deep-navy">
-                <h3 className="font-spaceGrotesk text-lg md:text-2xl font-medium mb-3">
+            <div className="text-brand-deep-navy p-3">
+                <h3 className="font-spaceGrotesk mb-3 text-lg font-medium md:text-2xl">
                     {title}
                 </h3>
-                <p className="font-inter text-sm md:text-base leading-4.5">
+                <p className="font-inter text-sm leading-4.5 md:text-base">
                     {desc}
                 </p>
             </div>
@@ -71,25 +70,15 @@ const BenefitCard = ({
 //     },
 // ];
 const Benefits = () => {
-    const imagePairs = [
-        { before: "/before-1.png", after: "/after-1.png" },
-        { before: "/before-2.png", after: "/after-2.png" },
-        { before: "/before-3.png", after: "/after-3.png" },
-    ];
+    // const imagePairs = [
+    //     { before: "/before-1.png", after: "/after-1.png" },
+    //     { before: "/before-2.png", after: "/after-2.png" },
+    //     { before: "/before-3.png", after: "/after-3.png" },
+    // ];
     const textRef = useRef(null);
     const subtextRef = useRef(null);
 
     const benefits = useAutoFetch<any>("/Benefit");
-
-    const [index, setIndex] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setIndex((prev) => (prev + 1) % imagePairs.length);
-        }, 5000); // 5 seconds
-
-        return () => clearInterval(interval);
-    }, []);
 
     useGSAP(async () => {
         // Wait until all custom fonts are loaded
@@ -118,7 +107,7 @@ const Benefits = () => {
                     trigger: ".benefits",
                     start: "top 70%",
                 },
-            }
+            },
         );
         gsap.fromTo(
             subtext.lines,
@@ -134,7 +123,7 @@ const Benefits = () => {
                     trigger: ".benefits",
                     start: "top center",
                 },
-            }
+            },
         );
 
         // gsap.from(subtextRef.current, {
@@ -154,20 +143,21 @@ const Benefits = () => {
     return (
         <section
             id="benefits"
-            className="benefits md:px-[5%] px-2 py-20 my-20 bg-emerald-900 md:m-2 md:rounded-lg"
+            className="benefits my-20 bg-emerald-900 px-2 py-20 md:m-2 md:rounded-lg md:px-[5%]"
         >
             {/* Section Heading */}
 
-            <div className="md:flex gap-2 items-start mb-24">
+            <div className="mb-24 items-start gap-2 md:flex">
                 <h2
                     ref={textRef}
-                    className="font-raleway md:text-5xl text-3xl font-semibold text-brand-light-bg"
+                    className="font-raleway text-brand-light-bg text-3xl font-semibold md:text-5xl"
                 >
-                    {benefits?.header}
+                    {/* {benefits?.header} */}
+                    Results You Can See
                 </h2>
                 <p
                     ref={subtextRef}
-                    className="font-inter ml-auto w-[90%] text-brand-light-bg/90 max-w-md md:pt-24 pt-5 md:mt-0 text-base leading-5.5"
+                    className="font-inter text-brand-light-bg/90 ml-auto w-[90%] max-w-md pt-5 text-base leading-5.5 md:mt-0 md:pt-24"
                 >
                     {benefits?.subheader}
                 </p>
@@ -191,7 +181,7 @@ const Benefits = () => {
                 </p>
             </div> */}
             {/* Benefits Grid */}
-            <div className="grid md:grid-cols-3 gap-2">
+            <div className="grid gap-2 md:grid-cols-3">
                 <div className="flex flex-col gap-2">
                     <BenefitCard
                         index={1}
@@ -206,15 +196,14 @@ const Benefits = () => {
                         icon={FaMoneyBillTrendUp}
                     />
                 </div>
-                <div className="h-full w-full rounded-xl overflow-hidden">
+                <div className="h-full w-full overflow-hidden rounded-xl">
                     {/* <BeforeAfterSlider
                         beforeSrc="/before-3.png"
                         afterSrc="/after-3.png"
                     /> */}
-
                     <BeforeAfterSlider
-                        beforeSrc={imagePairs[index].before}
-                        afterSrc={imagePairs[index].after}
+                        beforeSrc={"/before-3.png"}
+                        afterSrc={"/after-3.png"}
                     />
                 </div>
                 <div className="flex flex-col gap-2">

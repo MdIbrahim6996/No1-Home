@@ -1,18 +1,37 @@
 import { useGSAP } from "@gsap/react";
-import { RiDoubleQuotesR } from "react-icons/ri";
+// import { RiDoubleQuotesR } from "react-icons/ri";
+
+const testimonials = [
+    {
+        quote: "Bill dropped after the Solar MOT — upgraded to Plus.",
+        author: "James Turner",
+        role: "Homeowner",
+    },
+    {
+        quote: "Installer vanished; they took over and fixed two faults fast.",
+        author: "Clarke Houston",
+        role: "Customer",
+    },
+    {
+        quote: "Clear photos, clear report, extra kWh we can see.",
+        author: "Daniel Hughes",
+        role: "Homeowner",
+    },
+];
 
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAutoFetch } from "../../hooks/useAutoFetch";
+// import NewTestimonialCard from "../NewTestimonialCard/NewTestimonialCard";
+import TestimonialSlider from "../Test";
 gsap.registerPlugin(SplitText);
 
 const NewTestimonial = () => {
     const textRef = useRef(null);
     const subtextRef = useRef(null);
-
     const testimonial = useAutoFetch<any>("/Testimonial");
-    console.log("testimonial", testimonial);
+
     useGSAP(() => {
         const text = SplitText.create(textRef.current, {
             type: "lines",
@@ -35,7 +54,7 @@ const NewTestimonial = () => {
                     trigger: ".install",
                     start: "top 70%",
                 },
-            }
+            },
         );
         gsap.fromTo(
             subtext.lines,
@@ -51,7 +70,7 @@ const NewTestimonial = () => {
                     trigger: ".install",
                     start: "top center",
                 },
-            }
+            },
         );
         gsap.fromTo(
             ".install-grid .card",
@@ -69,37 +88,78 @@ const NewTestimonial = () => {
                     trigger: ".install-grid",
                     start: "top 70%",
                 },
-            }
+            },
         );
     });
+
+    const visibleCount = 3; // number of visible cards
+    const sliderRef = useRef<HTMLDivElement | null>(null);
+
+    // Clone for infinite loop
+    const slides = [
+        ...testimonials.slice(-visibleCount),
+        ...testimonials,
+        ...testimonials.slice(0, visibleCount),
+    ];
+
+    const [index, setIndex] = useState<number>(visibleCount);
+    const [_, setTransition] = useState<boolean>(true);
+    // Auto slide
+    useEffect(() => {
+        const id = setInterval(() => {
+            setTransition(true);
+            setIndex((i) => i + 1);
+        }, 5000);
+
+        return () => clearInterval(id);
+    }, []);
+
+    // Handle infinite reset
+    useEffect(() => {
+        const slider = sliderRef.current;
+        if (!slider) return;
+
+        const handleEnd = () => {
+            if (index === slides.length - visibleCount) {
+                setTransition(false);
+                setIndex(visibleCount);
+            }
+
+            if (index === 0) {
+                setTransition(false);
+                setIndex(testimonials.length);
+            }
+        };
+
+        slider.addEventListener("transitionend", handleEnd);
+        return () => slider.removeEventListener("transitionend", handleEnd);
+    }, [index, slides.length]);
+
     return (
         <section
             id="testimonial"
-            className="testimonial font-montserrat h-scree  md:mx-2 mt-20 py-20 md:rounded-t-md overflow-hidden"
+            className="testimonial font-montserrat h-scree mt-20 overflow-hidden py-20 md:mx-2 md:rounded-t-md"
         >
-            <div className="md:flex gap-2 items-start mb-8 md:px-[5%] text-brand-midnight">
+            <div className="text-brand-midnight mb-8 items-start gap-2 md:flex md:px-[5%]">
                 <h2
                     ref={textRef}
-                    className="font-raleway md:text-5xl text-3xl font-semibold"
+                    className="font-raleway text-3xl font-semibold md:text-5xl"
                 >
-                    {testimonial?.header}
+                    {/* {testimonial?.header} */}
+                    What Homeowners Say
                 </h2>
                 <p
                     ref={subtextRef}
-                    className="font-inter ml-auto w-[90%] max-w-md md:pt-24 pt-5 md:mt-0 text-base leading-5.5"
+                    className="font-inter ml-auto w-[90%] max-w-md pt-5 text-justify text-base leading-5.5 md:mt-0 md:pt-24"
                 >
                     {testimonial?.subheader}
                 </p>
             </div>
-            {/* <div className="font-montserrat text-center mb-5">
-                <p className="text-4xl">Read Reviews</p>
-                <p className="text-4xl font-semibold">Ride With Confidence.</p>
-            </div> */}
-            <div className="text-brand-navy flex items-center w-fit ml-auto mr-16 gap-15 text-center">
+            <div className="text-brand-deep-navy mr-16 ml-auto flex w-fit items-center gap-15 text-center">
                 <p>
-                    {" "}
-                    <span className="font-medium">Rating</span> <br />
-                    4.2/5
+                    <span className="mb-4 text-4xl font-medium">4.8/5</span>
+                    <br />
+                    <span className="text-lg font-medium">Rating</span>
                 </p>
                 {/* <div className="font-semibold text-3xl flex items-center gap-">
                     {" "}
@@ -116,148 +176,34 @@ const NewTestimonial = () => {
                     <p>TrustPilot</p>
                 </div> */}
                 <p>
-                    <span className="font-medium">Based on</span> <br />
-                    4,345 reviews
+                    <span className="mb-4 text-4xl font-medium">4500+</span>
+                    <br />
+                    <span className="text-lg font-medium">
+                        Verified Reviews
+                    </span>
                 </p>
             </div>
 
-            <div className="grid md:grid-cols-4 grid-cols-1 md:gap-5 gap-10 md:mx-20 mx-2 mt-15">
+            <div className="mx-2 mt-15 w-fit gap-10 md:mx-auto md:grid-cols-4 md:gap-5">
+                <div className="overflow-hidden">
+                    <TestimonialSlider />
+                </div>
+            </div>
+            {/* 
+            <div className="mx-2 mt-15 grid grid-cols-1 gap-10 md:mx-20 md:grid-cols-4 md:gap-5">
                 <div className="">
                     <RiDoubleQuotesR
                         size={80}
                         className="fill-brand-deep-navy stroke-brand-light-lime"
                     />
-                    <p className="text-5xl capitalize text-brand-deep-navy mt-20">
-                        What our customers are saying
+                    <p className="text-brand-deep-navy mt-20 text-5xl capitalize">
+                        What our Customers are saying
                     </p>
                 </div>
-                <article className="max-w-md rounded-lg overflow-hidden hadow-[0_22px_60px_rgba(15,23,42,0.08)]">
-                    {/* Quote */}
-                    <div className="polygon bg-brand-light-lime p-4 pb-12">
-                        <p className="leading-5 text-brand-deep-navy">
-                            {testimonial?.content_1}
-                        </p>{" "}
-                        <div className="mt-15 w-fit ml-auto flex items-center">
-                            {Array.from({ length: 5 }).map((_, i) => (
-                                <svg
-                                    key={i}
-                                    viewBox="0 0 20 20"
-                                    className="h-4 w-4"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M10 1.5 12.47 7l5.53.4-4.2 3.57 1.29 5.37L10 13.9 4.91 16.3l1.29-5.33-4.2-3.57 5.53-.4L10 1.5Z"
-                                        fill="#00B67A"
-                                    />
-                                </svg>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Stars */}
-
-                    {/* Avatar + meta */}
-                    <div className="-mt-7 ml-7 flex items-center gap-2">
-                        <div
-                            // src={"avatar"}
-                            // alt={"name"}
-                            className="h-10 w-10  bg-brand-deep-navy rounded-full object-cover"
-                        />
-                        <div className="flex flex-col">
-                            <span className="text-[14px] font-semibold text-brand-deep-navy">
-                                {testimonial?.author_1}
-                            </span>
-                            <span className="text-[12px] text-slate-500">
-                                Customer
-                            </span>
-                        </div>
-                    </div>
-                </article>
-                <article className="max-w-md rounded-lg overflow-hidden hadow-[0_22px_60px_rgba(15,23,42,0.08)]">
-                    {/* Quote */}
-                    <div className="polygon bg-brand-light-lime p-4 pb-12">
-                        <p className="leading-5 text-slate-800">
-                            {testimonial?.content_2}
-                        </p>{" "}
-                        <div className="mt-15 w-fit ml-auto flex items-center">
-                            {Array.from({ length: 5 }).map((_, i) => (
-                                <svg
-                                    key={i}
-                                    viewBox="0 0 20 20"
-                                    className="h-4 w-4"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M10 1.5 12.47 7l5.53.4-4.2 3.57 1.29 5.37L10 13.9 4.91 16.3l1.29-5.33-4.2-3.57 5.53-.4L10 1.5Z"
-                                        fill="#00B67A"
-                                    />
-                                </svg>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Stars */}
-
-                    {/* Avatar + meta */}
-                    <div className="-mt-7 ml-7 flex items-center gap-2">
-                        <div
-                            // src={"avatar"}
-                            // alt={"name"}
-                            className="h-10 w-10  bg-brand-deep-navy rounded-full object-cover"
-                        />
-                        <div className="flex flex-col">
-                            <span className="text-[14px] font-semibold text-brand-deep-navy">
-                                {testimonial?.author_2}
-                            </span>
-                            <span className="text-[12px] text-slate-500">
-                                Customer
-                            </span>
-                        </div>
-                    </div>
-                </article>
-                <article className="max-w-md rounded-lg overflow-hidden hadow-[0_22px_60px_rgba(15,23,42,0.08)]">
-                    {/* Quote */}
-                    <div className="polygon bg-brand-light-lime p-4 pb-12">
-                        <p className="leading-5 text-slate-800">
-                            {testimonial?.content_3}
-                        </p>{" "}
-                        <div className="mt-15 w-fit ml-auto flex items-center">
-                            {Array.from({ length: 5 }).map((_, i) => (
-                                <svg
-                                    key={i}
-                                    viewBox="0 0 20 20"
-                                    className="h-4 w-4"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M10 1.5 12.47 7l5.53.4-4.2 3.57 1.29 5.37L10 13.9 4.91 16.3l1.29-5.33-4.2-3.57 5.53-.4L10 1.5Z"
-                                        fill="#00B67A"
-                                    />
-                                </svg>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Stars */}
-
-                    {/* Avatar + meta */}
-                    <div className="-mt-7 ml-7 flex items-center gap-2">
-                        <div
-                            // src={"avatar"}
-                            // alt={"name"}
-                            className="h-10 w-10  bg-brand-deep-navy rounded-full object-cover"
-                        />
-                        <div className="flex flex-col">
-                            <span className="text-[14px] font-semibold text-brand-deep-navy">
-                                {testimonial?.author_3}
-                            </span>
-                            <span className="text-[12px] text-slate-500">
-                                Customer
-                            </span>
-                        </div>
-                    </div>
-                </article>
-            </div>
+                <div className="col-span-3 overflow-hidden">
+                    <TestimonialSlider />
+                </div>
+            </div> */}
         </section>
     );
 };

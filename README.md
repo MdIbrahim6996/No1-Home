@@ -124,3 +124,12 @@ https://docs.google.com/spreadsheets/d/e/2PACX-1vS_ZYE9oD2ZmvGwzJhu-oNGXpH8kfAc3
 
 
 https://docs.google.com/spreadsheets/d/1qP1Gs32T4Ho1GKckvnFKVRI1R3PcGfQVYkPehRB0Ytc/edit?usp=sharing
+
+
+2nd Point:-
+These events allow:-
+🔹 To track if users actually use the calculator
+🔹 To track how far they slide (system size trends)
+🔹 To track whether users click CTA → conversion funnel
+🔹 To see what values people submit to the final form
+🔹 To measure ROI of the calculator itself

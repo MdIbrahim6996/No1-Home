@@ -72,11 +72,6 @@ const Navbar = () => {
                         onClick={() => scrollToSection("home")}
                         className="w-16 md:w-40 md:h-10"
                     >
-                        {/* <img
-                        src="/logo.png"
-                        className="w-full h-full object-cover"
-                        alt=""
-                    /> */}
                         <img
                             src="/solarcare-logo.svg"
                             className="h-full w-full object-"
@@ -90,28 +85,18 @@ const Navbar = () => {
                         >
                             Home
                         </span>
-
-                        <span
-                            className="cursor-pointer"
-                            onClick={() => scrollToSection("about")}
-                        >
-                            About
-                        </span>
-
                         <span
                             className="cursor-pointer"
                             onClick={() => scrollToSection("installation")}
                         >
                             Services
                         </span>
-
                         <span
                             className="cursor-pointer"
                             onClick={() => scrollToSection("pricing")}
                         >
-                            Pricing
+                            Plans
                         </span>
-
                         <span
                             className="cursor-pointer"
                             onClick={() => scrollToSection("contact")}
@@ -125,7 +110,7 @@ const Navbar = () => {
                         className="hidden md:flex items-center h-full"
                     >
                         <button className="gap-2 cursor-pointer bg-brand-lime text-sm font-medium text-brand-midnight font-spaceGrotesk px-5 py-2 rounded-md">
-                            Get A Free Quote
+                            Book Solar MOT
                         </button>
                         <button className=" bg-brand-lime cursor-pointer text-brand-midnight h-full px-5 py-2 rounded-md">
                             <ArrowUpRight size={20} />
