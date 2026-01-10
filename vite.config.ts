@@ -9,6 +9,7 @@ export default defineConfig({
         host: true,
         allowedHosts: [
             "nathanael-palaeoentomological-sincerely.ngrok-free.dev",
+            ".trycloudflare.com",
         ],
     },
 });

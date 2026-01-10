@@ -1,5 +1,5 @@
 import { useGSAP } from "@gsap/react";
-// import { RiDoubleQuotesR } from "react-icons/ri";
+import { FaFilePen } from "react-icons/fa6";
 
 const testimonials = [
     {
@@ -22,15 +22,15 @@ const testimonials = [
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useEffect, useRef, useState } from "react";
-import { useAutoFetch } from "../../hooks/useAutoFetch";
-// import NewTestimonialCard from "../NewTestimonialCard/NewTestimonialCard";
 import TestimonialSlider from "../Test";
+import { BsStars } from "react-icons/bs";
+import { MdLibraryBooks, MdWorkHistory } from "react-icons/md";
+
 gsap.registerPlugin(SplitText);
 
 const NewTestimonial = () => {
     const textRef = useRef(null);
     const subtextRef = useRef(null);
-    const testimonial = useAutoFetch<any>("/Testimonial");
 
     useGSAP(() => {
         const text = SplitText.create(textRef.current, {
@@ -138,30 +138,105 @@ const NewTestimonial = () => {
     return (
         <section
             id="testimonial"
-            className="testimonial font-montserrat h-scree mt-20 overflow-hidden py-20 md:mx-2 md:rounded-t-md"
+            className="testimonial font-montserrat mt-10 overflow-hidden py-20 md:mx-2 md:rounded-t-md"
         >
-            <div className="text-brand-midnight mb-8 items-start gap-2 md:flex md:px-[5%]">
+            {/* <div className="text-brand-midnight md:px-[5%]">
                 <h2
                     ref={textRef}
                     className="font-raleway text-3xl font-semibold md:text-5xl"
                 >
-                    {/* {testimonial?.header} */}
-                    What Homeowners Say
+                     What Homeowners Say
                 </h2>
                 <p
                     ref={subtextRef}
-                    className="font-inter ml-auto w-[90%] max-w-md pt-5 text-justify text-base leading-5.5 md:mt-0 md:pt-24"
+                    className="font-inter mt-5 ml-80 w-[65%] text-base leading-5.5"
                 >
-                    {testimonial?.subheader}
+                    At No1 Solar Care, we believe in helping every household
+                    achieve long-term savings and energy independence. Discover
+                    the benefits that make solar maintenance plan, the smartest
+                    investment for modern homeowners.
                 </p>
-            </div>
-            <div className="text-brand-deep-navy mr-16 ml-auto flex w-fit items-center gap-15 text-center">
-                <p>
-                    <span className="mb-4 text-4xl font-medium">4.8/5</span>
-                    <br />
-                    <span className="text-lg font-medium">Rating</span>
-                </p>
-                {/* <div className="font-semibold text-3xl flex items-center gap-">
+            </div> */}
+            <div className="text-brand-midnight items-start gap-2 md:px-[5%]">
+                <h2
+                    ref={textRef}
+                    className="font-raleway text-3xl font-semibold md:text-5xl"
+                >
+                    What Homeowners Say
+                </h2>
+                <div className="font-inter ml-auto w-[80%] pt-5">
+                    <p
+                        ref={subtextRef}
+                        className="font-inter text-justify text-base leading-5.5"
+                    >
+                        We don’t just take care of the solar panels, we deliver
+                        lasting value. Discover how homeowners across the
+                        country are saving thousands every year while enjoying
+                        cleaner, more reliable energy. These stories are proof
+                        that smart investments in solar maintenance lead to
+                        brighter, more independent living from their solar PVs.
+                    </p>
+
+                    <div className="text-brand-deep-navy mt-10 mr-10 ml-auto flex justify-between">
+                        <div className="border-brand-navy w-fit border-l-2 pl-4">
+                            <BsStars
+                                size={60}
+                                className="text-brand-navy mb-10"
+                            />
+                            <p className="text- text-5xl font-medium">4.8/5</p>
+                            <p className="font-montserrat text-l mt-2 text-2xl font-medium">
+                                Rating
+                            </p>
+                        </div>
+                        <div className="border-brand-navy w-fit border-l-2 pl-4">
+                            <FaFilePen
+                                size={60}
+                                className="text-brand-navy mb-10"
+                            />
+                            <p className="text- text-5xl font-medium">4,200+</p>
+                            <p className="font-montserrat text-l mt-2 text-2xl font-medium">
+                                Reviews
+                            </p>
+                        </div>
+                        <div className="border-brand-navy w-fit border-l-2 pl-4">
+                            <MdLibraryBooks
+                                size={60}
+                                className="text-brand-navy mb-10"
+                            />
+                            <p className="text- text-5xl font-medium">200+</p>
+                            <p className="font-montserrat text-l mt-2 text-2xl font-medium">
+                                MOT Booked
+                            </p>
+                        </div>
+                        <div className="border-brand-navy w-fit border-l-2 pl-4">
+                            <MdWorkHistory
+                                size={60}
+                                className="text-brand-navy mb-10"
+                            />
+                            <p className="text- text-5xl font-medium">
+                                10 Yrs+
+                            </p>
+                            <p className="font-montserrat text-l mt-2 text-2xl font-medium">
+                                Experience
+                            </p>
+                        </div>
+
+                        {/* <div className="w-fit">
+                            <p className="text-4xl font-medium">4,500+</p>
+                            <p className="font-montserrat text-center text-lg font-medium">
+                                Reviews
+                            </p>
+                        </div>
+                        <div className="w-fit">
+                            <p className="text-center text-4xl font-medium">
+                                10+
+                            </p>
+                            <p className="font-montserrat text-center text-lg leading-4 font-medium">
+                                Years of Industry <br /> Experience
+                            </p>
+                        </div> */}
+
+                        {/* <div className="font-semibold text-3xl flex items-center gap-">
                     {" "}
                     <svg
                         viewBox="0 0 20 20"
@@ -175,13 +250,8 @@ const NewTestimonial = () => {
                     </svg>
                     <p>TrustPilot</p>
                 </div> */}
-                <p>
-                    <span className="mb-4 text-4xl font-medium">4500+</span>
-                    <br />
-                    <span className="text-lg font-medium">
-                        Verified Reviews
-                    </span>
-                </p>
+                    </div>
+                </div>
             </div>
 
             <div className="mx-2 mt-15 w-fit gap-10 md:mx-auto md:grid-cols-4 md:gap-5">

@@ -3,15 +3,15 @@ const InstallationCard = ({
     title,
     reftext,
     subtitle,
-    essential,
     standard,
+    plus,
     premium,
 }: {
     itemNo: number;
     title: string;
     reftext: string | undefined;
     subtitle: string;
-    essential: string;
+    plus: string;
     standard: string;
     premium: string;
 }) => {
@@ -22,49 +22,47 @@ const InstallationCard = ({
         }
     };
     return (
-        <div
-            className="card text-brand-light-bg font-inter text-lg px-5 w-full py-2
-                             bg-brand-charcoal/15 backdrop-blur-sm rounded-md"
-        >
-            <p className="font-spaceGrotesk font-bold text-brand-light-lim md:text-6xl text-5xl">
+        <div className="card text-brand-light-bg font-inter bg-brand-charcoal/15 w-full rounded-md px-5 py-2 text-lg backdrop-blur-sm">
+            <p className="font-spaceGrotesk text-brand-light-lim text-5xl font-bold md:text-6xl">
                 {itemNo}.
             </p>
             <div className="mt-10">
-                <p className="font-raleway font-semibold text-brand-lime md:text-3xl text-2xl leading-8">
+                <p className="font-raleway text-brand-lime text-2xl leading-8 font-semibold md:text-3xl">
                     {title}
                 </p>
-                <p className="font-raleway font-medium leading-5 mt-1 text-brand-light-lime/80 md:text-base">
+                <p className="font-raleway text-brand-light-lime/80 mt-1 leading-5 font-medium md:text-base">
                     {subtitle}
                 </p>
 
-                <p className="border-b border-brand-lime w-fit font-raleway font-medium leading-5 mt-8 text-brand-light-bg/80 md:text-base">
+                <p className="border-brand-lime font-raleway text-brand-light-bg/80 mt-8 w-fit border-b leading-5 font-medium md:text-base">
                     {reftext ? reftext : "What’s included in each plan:"}
                 </p>
 
                 <div className="my-5 space-y-1">
+                    {/* <div className="grid grid-cols-2 gap-2"></div> */}
                     <p
                         onClick={() => scrollToSection()}
-                        className="flex  gap-2 font-raleway font-medium leading-5 text-brand-light-bg/80 md:text-base"
+                        className="font-raleway text-brand-light-bg/80 flex gap-2 leading-5 font-medium md:text-base"
                     >
-                        <span className="font-semibold text-brand-lime cursor-pointer hover:underline">
-                            Essential:
-                        </span>
-                        <span>{essential}</span>
-                    </p>
-                    <p
-                        onClick={() => scrollToSection()}
-                        className="flex  gap-2 font-raleway font-medium leading-5 text-brand-light-bg/80 md:text-base"
-                    >
-                        <span className="font-semibold text-brand-lime cursor-pointer hover:underline">
+                        <span className="w-18 text-brand-lime cursor-pointer font-semibold hover:underline">
                             Standard:
                         </span>
                         <span>{standard}</span>
                     </p>
                     <p
                         onClick={() => scrollToSection()}
-                        className="flex  gap-2 font-raleway font-medium leading-5 text-brand-light-bg/80 md:text-base"
+                        className="font-raleway text-brand-light-bg/80 flex gap-2 leading-5 font-medium md:text-base"
                     >
-                        <span className="font-semibold text-brand-lime cursor-pointer hover:underline">
+                        <span className="w-18 text-brand-lime cursor-pointer font-semibold hover:underline">
+                            Plus:
+                        </span>
+                        <span>{plus}</span>
+                    </p>
+                    <p
+                        onClick={() => scrollToSection()}
+                        className="font-raleway text-brand-light-bg/80 flex gap-2 leading-5 font-medium md:text-base"
+                    >
+                        <span className="w-18 text-brand-lime cursor-pointer font-semibold hover:underline">
                             Premium:
                         </span>
                         <span>{premium}</span>

@@ -1,6 +1,5 @@
 import { MdOutlineEnergySavingsLeaf } from "react-icons/md";
-import { FaMoneyBillTrendUp, FaMoneyBillWheat } from "react-icons/fa6";
-import { PiPlant } from "react-icons/pi";
+import { FaMoneyBillWheat } from "react-icons/fa6";
 
 import type { IconType } from "react-icons";
 import { useGSAP } from "@gsap/react";
@@ -9,6 +8,8 @@ import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import BeforeAfterSlider from "../ImageSlider";
 import { useAutoFetch } from "../../hooks/useAutoFetch";
+import { FaPoundSign } from "react-icons/fa";
+import { LiaSortAmountDownSolid } from "react-icons/lia";
 
 const BenefitCard = ({
     index,
@@ -147,19 +148,21 @@ const Benefits = () => {
         >
             {/* Section Heading */}
 
-            <div className="mb-24 items-start gap-2 md:flex">
+            <div>
                 <h2
                     ref={textRef}
                     className="font-raleway text-brand-light-bg text-3xl font-semibold md:text-5xl"
                 >
-                    {/* {benefits?.header} */}
                     Results You Can See
                 </h2>
                 <p
                     ref={subtextRef}
-                    className="font-inter text-brand-light-bg/90 ml-auto w-[90%] max-w-md pt-5 text-base leading-5.5 md:mt-0 md:pt-24"
+                    className="font-inter text-brand-light-bg/90 mt-5 ml-80 w-[65%] text-base leading-5.5"
                 >
-                    {benefits?.subheader}
+                    At No1 Solar Care, we believe in helping every household
+                    achieve long-term savings and energy independence. Discover
+                    the benefits that make solar maintenance plan, the smartest
+                    investment for modern homeowners.
                 </p>
             </div>
             {/* <div className="md:flex gap-2 items-start mb-24">
@@ -181,7 +184,7 @@ const Benefits = () => {
                 </p>
             </div> */}
             {/* Benefits Grid */}
-            <div className="grid gap-2 md:grid-cols-3">
+            <div className="mt-20 grid gap-2 md:grid-cols-3">
                 <div className="flex flex-col gap-2">
                     <BenefitCard
                         index={1}
@@ -193,7 +196,7 @@ const Benefits = () => {
                         index={2}
                         title={benefits?.card_title_2}
                         desc={benefits?.card_desc_2}
-                        icon={FaMoneyBillTrendUp}
+                        icon={LiaSortAmountDownSolid}
                     />
                 </div>
                 <div className="h-full w-full overflow-hidden rounded-xl">
@@ -216,8 +219,8 @@ const Benefits = () => {
                     <BenefitCard
                         index={4}
                         title={benefits?.card_title_4}
-                        desc={benefits?.card_desc_4}
-                        icon={PiPlant}
+                        desc="An optimised system ensures maximum energy output at a lower cost by improving efficiency, reducing losses, and protecting long-term performance."
+                        icon={FaPoundSign}
                     />
                 </div>
             </div>

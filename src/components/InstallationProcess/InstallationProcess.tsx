@@ -73,30 +73,39 @@ import { FaRegCalendarAlt } from "react-icons/fa";
 //             "Parts & labour warranty (up to £X/yr) + extended lifetime guarantee.",
 //     },
 // ];
+
+const subtextContent = [
+    "Deep Clean + 25 Point Health Check",
+    "Performance Report + Solar MOT Certificate",
+    "If Installed by Someone - We Onboard & Take Over",
+    "Pay £250 online for the Solar MOT",
+    "Your plan then bills monthly by direct debit",
+];
+
 const newCards = [
     {
         id: 1,
-        title: "Book & Pay Solar MOT.",
+        title: "Book & Pay|Solar MOT.",
         icon: <FaRegCalendarAlt className="text-brand-deep-navy" size={60} />,
     },
     {
         id: 2,
-        title: "Service & Maintenance",
+        title: "Service &|Maintenance",
         icon: <GrServices className="text-brand-deep-navy" size={60} />,
     },
     {
         id: 3,
-        title: "Report & Cetificate",
+        title: "Report &|Cetificate",
         icon: <GrCertificate className="text-brand-deep-navy" size={60} />,
     },
     {
         id: 4,
-        title: "Pick a Monthly Plan",
+        title: "Pick a|Monthly Plan",
         icon: <MdMoveUp className="text-brand-deep-navy" size={60} />,
     },
     {
         id: 5,
-        title: "Implementation",
+        title: "Fulfilment &|Implementation",
         icon: <LuMonitorCog className="text-brand-deep-navy" size={60} />,
     },
 ];
@@ -207,7 +216,7 @@ const InstallationProcess = () => {
     return (
         <section
             id="installation"
-            className="install relative mt-1.5 overflow-hidden bg-emerald-900 md:mx-2 md:rounded-md"
+            className="install relative mt-1.5 min-h-screen overflow-hidden bg-emerald-900 md:mx-2 md:rounded-md"
         >
             <img
                 src="/panel-install.jpg"
@@ -224,20 +233,17 @@ const InstallationProcess = () => {
                     >
                         Start with a Solar MOT.
                     </h2>
-                    <div ref={subtextRef}>
-                        <p className="font-inter text-brand-light-bg/90 text-base">
-                            Deep Clean + 25 Point Health Check
-                        </p>
-                        <p className="font-inter text-brand-light-bg/90 text-base">
-                            Performance Report + Solar MOT Certificate
-                        </p>
-                        <p className="font-inter text-brand-light-bg/90 text-base">
-                            If Installed by Someone - We Onboard & Take Over
-                        </p>
-                        <p className="font-inter text-brand-light-bg/90 text-base">
-                            Pay £250 online for the Solar MOT. Your plan then
-                            bills monthly by direct debit
-                        </p>
+                    <div
+                        ref={subtextRef}
+                        className="mx-auto mt-15 w-fit space-y-1"
+                    >
+                        {subtextContent.map((text, index) => (
+                            <p
+                                className={`font-inter ${index % 2 !== 0 ? "bg-brand-lime/40" : "bg-brand-navy/40"} text-brand-light-bg/90 w-fi mx-auto rounded-full px-6 py-1 text-lg backdrop-blur-xl`}
+                            >
+                                {text}
+                            </p>
+                        ))}
                     </div>
                     <div className="mx-auto mt-6 flex w-fit items-center gap-2 md:mt-7">
                         <button
@@ -283,12 +289,17 @@ const InstallationProcess = () => {
                                     ? () => scrollToSection("pricing")
                                     : undefined
                             }
-                            className="bg-brand-lime relative z-2 flex h-40 cursor-pointer flex-col justify-end rounded-md p-3"
+                            className="bg-brand-lime relative z-2 flex h-50 cursor-pointer flex-col justify-between rounded-md p-3"
                         >
-                            <div>{item.icon}</div>
-                            <p className="text-brand-deep-navy flex h-20 items-end leading-4 font-medium">
-                                {item.title}
-                            </p>
+                            <div className="mx-auto w-fit">{item.icon}</div>
+                            <div>
+                                <p className="text-brand-deep-navy mx-auto flex w-fit items-end text-center text-2xl leading-6.5 font-medium">
+                                    {item.title.split("|")[0]}
+                                </p>
+                                <p className="text-brand-deep-navy mx-auto flex w-fit items-end text-center text-2xl leading-6.5 font-medium">
+                                    {item.title.split("|")[1]}
+                                </p>
+                            </div>
                         </div>
                     ))}
                     <div className="border-brand-lime absolute top-1/2 z-1 w-full border-b-2"></div>

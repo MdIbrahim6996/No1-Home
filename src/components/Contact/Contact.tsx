@@ -70,7 +70,7 @@ const Contact = () => {
             </div>
 
             {/* RIGHT — Form */}
-            <div className="text-brand-light-lime bg-emerald-900 p-4 py-20 shadow-sm md:rounded-xl md:p-8">
+            <div className="text-brand-light-lime max-h-screen bg-emerald-900 p-4 py-20 shadow-sm md:rounded-xl md:p-8">
                 <h3 className="font-raleway mb-2 text-2xl font-semibold md:text-3xl">
                     Book Your Solar MOT in {city}.
                 </h3>
@@ -80,18 +80,43 @@ const Contact = () => {
                 </p>
 
                 <form className="space-y-6" autoComplete="off">
-                    <div>
-                        <label htmlFor="name" className="text-sm">
-                            Full Name <sup>*</sup>
-                        </label>
-                        <input
-                            type="text"
-                            id="name"
-                            required={true}
-                            className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
-                        />
+                    <div className="flex items-center gap-4">
+                        <div className="flex-1">
+                            <label htmlFor="name" className="text-sm">
+                                Full Name <sup>*</sup>
+                            </label>
+                            <input
+                                type="text"
+                                id="name"
+                                required={true}
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
+                            />
+                        </div>
+
+                        <div className="flex-1">
+                            <label htmlFor="email" className="text-sm">
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
+                            />
+                        </div>
                     </div>
                     <div className="flex items-center gap-4">
+                        <div className="flex-1">
+                            <label htmlFor="post" className="text-sm">
+                                Post Code <sup>*</sup>
+                            </label>
+                            <input
+                                type="text"
+                                id="post"
+                                maxLength={8}
+                                required={true}
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
+                            />
+                        </div>
                         <div className="flex-1">
                             <label htmlFor="phone number" className="text-sm">
                                 Phone Number <sup>*</sup>
@@ -102,31 +127,7 @@ const Contact = () => {
                                 minLength={10}
                                 id="phone number"
                                 required={true}
-                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
-                            />
-                        </div>
-                        <div className="flex-1">
-                            <label htmlFor="post" className="text-sm">
-                                Post Code <sup>*</sup>
-                            </label>
-                            <input
-                                type="text"
-                                id="post"
-                                maxLength={8}
-                                required={true}
-                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
-                            />
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-4">
-                        <div className="flex-1">
-                            <label htmlFor="email" className="text-sm">
-                                Email
-                            </label>
-                            <input
-                                type="email"
-                                id="email"
-                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
                             />
                         </div>
                         <div className="flex-1">
@@ -136,11 +137,10 @@ const Contact = () => {
                             <input
                                 type="date"
                                 id="date"
-                                className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                                className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
                             />
                         </div>
                     </div>
-
                     <div className="space-y-3">
                         <p>Was your system installed by a different company?</p>
                         <div className="text-brand-light-bg flex w-fit items-center gap-3">
@@ -151,14 +151,14 @@ const Contact = () => {
                                 onClick={() =>
                                     setPreviouslyInstalled(!previouslyInstalled)
                                 }
-                                className={`relative inline-flex h-4 w-10 items-center rounded-full transition-colors duration-300 ${
+                                className={`cursor-pointer relative inline-flex h-4 w-10 items-center rounded-full transition-colors duration-300 ${
                                     previouslyInstalled
                                         ? "bg-brand-light-lime/70"
                                         : "bg-brand-light-lime"
                                 }`}
                             >
                                 <span
-                                    className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-300 ${
+                                    className={`cursor-pointer inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-300 ${
                                         previouslyInstalled
                                             ? "translate-x-5"
                                             : "translate-x-0"
@@ -181,7 +181,7 @@ const Contact = () => {
                                 <input
                                     type="text"
                                     id="installerName"
-                                    className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                                    className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
                                 />
                             </div>
                             <div className="flex-1">
@@ -193,12 +193,13 @@ const Contact = () => {
                                 </label>
                                 <input
                                     type="number"
-                                    min="1900"
-                                    max="2099"
+                                    min={1900}
+                                    max={2099}
+                                    maxLength={4}
                                     step="1"
                                     placeholder="Enter year"
                                     id="installDate"
-                                    className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                                    className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
                                 />
                             </div>
                         </div>
@@ -210,9 +211,9 @@ const Contact = () => {
                             Notes
                         </label>
                         <textarea
-                            rows={7}
+                            rows={2}
                             id="notes"
-                            className="border-brand-light-lime font-inter w-full border-b bg-transparent pt-2 text-sm focus:outline-none md:text-base"
+                            className="border-brand-light-lime font-inter w-full border-b bg-transparent text-sm focus:outline-none md:text-base"
                         />
                     </div>
                     {/* <div className="flex items-center gap-5">
@@ -260,16 +261,16 @@ const Contact = () => {
                             ></textarea>
                         </div>
                     )} */}
-                    <div className="space-y-2">
+                    <div className="flex items-center gap-2">
                         <button
                             type="submit"
-                            className="bg-brand-light-lime hover:bg-brand-highlight text-brand-navy font-inter w-full rounded-md py-3 font-semibold transition-colors"
+                            className="cursor-pointer bg-brand-light-lime hover:bg-brand-highlight text-brand-navy font-inter w-full rounded-md py-3 font-semibold transition-colors"
                         >
                             Book Solar MOT
                         </button>
                         <button
                             type="submit"
-                            className="border-brand-light-lime text-brand-light-lime hover:bg-brand-highlight font-inter w-full rounded-md border py-3 font-semibold transition-colors"
+                            className="cursor-pointer border-brand-light-lime text-brand-light-lime hover:bg-brand-highlight font-inter w-full rounded-md border py-3 font-semibold transition-colors"
                         >
                             Get Plan Quote
                         </button>

@@ -78,10 +78,7 @@ const FAQs = () => {
         //     id="faqs"
         //     className="px-2 md:px- py-24 text-center"
         // >
-        <section
-            id="faqs"
-            className="mx-auto my-20 max-w-7xl px-2 py-20 md:px-12"
-        >
+        <section id="faqs" className="mx-auto max-w-7xl px-2 py-10 md:px-12">
             {/* Section Header */}
             <div className="text-center">
                 {/* <p className="font-inter text-brand-slate text-sm mb-2 uppercase tracking-wide">
@@ -108,7 +105,7 @@ const FAQs = () => {
                                     onClick={() =>
                                         setOpenIndex(isOpen ? null : index)
                                     }
-                                    className="flex w-full items-center justify-between gap-2 px-6 text-left"
+                                    className="flex w-full cursor-pointer items-center justify-between gap-2 px-6 text-left"
                                 >
                                     <h3 className="font-raleway text-brand-navy text-base font-semibold md:text-lg">
                                         {/* {faqsSheet &&
@@ -151,8 +148,8 @@ const FAQs = () => {
                         );
                     })}
                 </div>
-                <div className="bg-brand-light-lime flex flex-1 flex-col justify-between rounded-lg p-4 text-emerald-900">
-                    <div>
+                <div className="bg-brand-light-lime flex h-fit flex-1 flex-col justify-between rounded-lg p-4 text-emerald-900">
+                    <div className="mb-30">
                         <p className="font-raleway mb-5 text-3xl font-medium">
                             {faqsSheet && faqsSheet.side_card_title}
                         </p>
@@ -161,13 +158,13 @@ const FAQs = () => {
                             services, timelines. If your question isn’t covered
                             in the FAQs, feel free to reach out directly. We
                             understand you might want clarity before making a
-                            decision.Whether it’s about,
-                            timelines, costs, or integrations just ask. Our team
-                            will personally respond and guide you.
+                            decision.Whether it’s about, timelines, costs, or
+                            integrations just ask. Our team will personally
+                            respond and guide you.
                         </p>
                     </div>
-                    <button className="font-inter text-brand-light-lime mt-2 w-full rounded-lg bg-emerald-900 px-10 py-2 font-medium">
-                        {faqsSheet && faqsSheet.side_card_btn_text}
+                    <button className="font-inter capitalize text-brand-light-lime mt-2 w-full rounded-lg bg-emerald-900 px-10 py-2 font-medium">
+                        shoot a direct mail
                     </button>
                 </div>
             </div>

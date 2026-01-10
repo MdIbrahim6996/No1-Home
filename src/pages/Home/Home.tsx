@@ -10,10 +10,11 @@ import InstallationProcess from "../../components/InstallationProcess/Installati
 import NewTestimonial from "../../components/NewTestimonial/NewTestimonial";
 import Pricing from "../../components/Pricing/Pricing";
 // import ROI from "../../components/ROI/ROI";
-import SavingsCalc from "../../components/SavingsCalc/SavingsCalc";
+// import SavingsCalc from "../../components/SavingsCalc/SavingsCalc";
 // import Testimonial from "../../components/Testimonial/Testimonial";
 import TrustedBrands from "../../components/TrustedBrands/TrustedBrands";
 import useCity from "../../hooks/useCity";
+import MaintenancePlan from "../../components/MaintenancePlan/MaintenancePlan";
 // import TestimonialSlider from "../../components/Test";
 
 const Home = () => {
@@ -42,10 +43,11 @@ const Home = () => {
         <>
             <div className="bg-slate-100">
                 <Hero />
-                <SavingsCalc />
+                {/* <SavingsCalc /> */}
                 <InstallationProcess />
                 <Pricing />
                 <Benefits />
+                <MaintenancePlan />
                 {/* <ROI /> */}
                 <TrustedBrands />
                 <About />

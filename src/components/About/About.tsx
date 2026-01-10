@@ -4,15 +4,28 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
-import { useAutoFetch } from "../../hooks/useAutoFetch";
+// import { useAutoFetch } from "../../hooks/useAutoFetch";
 import { scrollToSection } from "../../utils/constants";
+import { MdCheckCircleOutline } from "react-icons/md";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
+
+const features = [
+    "Premium solar maintenance for homeowners — Start with a Solar MOT (£250): clean + 25-point health check, report & certificate",
+    "Maximise output, reduce bills — Remove grime, fix small faults, optimise performance",
+    "Prevent breakdowns — Proactive inspections and electrical testing catch issues early",
+    "Warranty-friendly proof — Photo reports and a maintenance log after every visit",
+    "Nationwide cover, local technicians — 24×7 assistance on higher plans",
+    "We take over orphaned systems — Even if your original installer has gone",
+    "Flexible plans — Standard, Plus, Premium; monthly, quarterly, or annual options",
+    "Safe methods — Soft-brush, purified water (no pressure washers); Working-at-Height trained; fully insured",
+    "Add-ons as needed — Bird-proofing, lichen removal, gutter clear, battery & EV checks",
+];
 
 const AboutSection = () => {
     const textRef = useRef(null);
 
-    const about = useAutoFetch<any>("/About");
+    // const about = useAutoFetch<any>("/About");
 
     useGSAP(() => {
         const text = SplitText.create(textRef.current, {
@@ -86,16 +99,45 @@ const AboutSection = () => {
                 </h2> */}
                 <h2
                     // ref={textRef}
-                    className="font-raleway tracking-tigh text-brand-midnight mt-6 mb-20 text-4xl leading-10 md:mb-18"
+                    className="font-raleway tracking-tigh text-brand-midnight mt-2 mb-20 text-4xl leading-10 md:mb-18"
                 >
                     {/* {about?.title} */}
-                    <p className="mb-10 font-medium">{about?.title}</p>
-                    <p className="mb-3 text-justify text-lg leading-5">
+                    <p className="mb-8 font-medium">
+                        Performance You Feel, Protection You Trust
+                    </p>
+                    {/* <p className="mb-3 text-justify text-lg leading-5">
                         {about?.para_1}
-                    </p>
-                    <p className="text-justify text-lg leading-5">
+                    </p> */}
+                    {/* <p className="text-justify text-lg leading-5">
                         {about?.para_2}
-                    </p>
+                    </p> */}
+
+                    {features.map((service) => (
+                        <div className="my-2 flex gap-1">
+                            <div className="borde pt-">
+                                <MdCheckCircleOutline
+                                    className="text-brand-dark-lime"
+                                    size={20}
+                                />
+                            </div>
+                            <div>
+                                <p className="font-inter font-semibold text-justify text-base leading-5">
+                                    {service.split("—")[0]}.
+                                </p>
+                                <p className="font-inter text-justify text-base leading-5">
+                                    {service.split("—")[1]}.
+                                </p>
+                            </div>
+                        </div>
+                    ))}
+                    {/* <p className="text-justif text-lg leading-5">
+                        {features.join(" | ")}
+                    </p> */}
+                    {/* {features.map((feature) => (
+                        <span className="-leading-5 text-justify text-lg">
+                            {feature}
+                        </span>
+                    ))} */}
                 </h2>
 
                 <div
@@ -112,7 +154,7 @@ const AboutSection = () => {
             </div>
 
             {/* RIGHT IMAGE GRID */}
-            <div className="grid h-full grid-cols-2 gap-2 md:h-140 md:w-[55%]">
+            <div className="grid h-full grid-cols-2 gap-2 md:h-180 md:w-[60%]">
                 <div className="col-span-2 row-span-2 h-140 overflow-hidden rounded-xl md:col-span-1 md:h-full">
                     <img
                         // src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?fm=jpg&q=80&w=800"

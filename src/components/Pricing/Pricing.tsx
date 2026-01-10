@@ -116,7 +116,7 @@ const Pricing = () => {
     });
     return (
         <section id="pricing" className="pricing py my-2 px-2 md:px-2">
-            <div className="relative h-[160vh] overflow-hidden rounded-md">
+            <div className="relative h-220 overflow-hidden rounded-md">
                 <img
                     src="/hero-new.jpg"
                     alt=""
